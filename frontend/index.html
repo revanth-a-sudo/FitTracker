@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTracker - Your Personal Fitness Companion</title>
+    <meta name="description"
+        content="Track your gym attendance, log workouts, get personalized diet plans with FitTracker - Your journey to a healthier you starts here">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern-hero.css"> <!-- Modern hero-style landing page -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Modern Navigation Bar -->
+    <nav class="modern-navbar" id="modernNavbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-name">FitTracker</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-item active" data-nav="home">HOME</a>
+                <a href="#attendance" class="nav-item" data-nav="attendance">ATTENDANCE</a>
+                <a href="#workouts" class="nav-item" data-nav="workouts">WORKOUTS</a>
+                <a href="#diet" class="nav-item" data-nav="diet">DIET</a>
+            </div>
+            <div class="nav-actions">
+                <!-- Login button (shown when logged out) -->
+                <button class="btn-nav-login" id="navLoginBtn" style="display: flex;">
+                    <span>Login</span>
+                    <span class="login-icon">🔐</span>
+                </button>
+                <!-- Logout button (shown when logged in) -->
+                <button class="btn-nav-logout" id="navLogoutBtn" style="display: none;">
+                    <span>Logout</span>
+                    <span class="logout-icon">🚪</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Page with Modern Hero Section -->
+    <div id="landingPage" class="landing-page">
+        <div class="landing-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <!-- Hero Section - Two Column Layout -->
+        <section class="hero-section" id="home">
+            <div class="hero-container">
+                <!-- Left Column: Text Content -->
+                <div class="hero-left">
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span>
+                        <span>Your Fitness Journey Starts Here</span>
+                    </div>
+
+                    <h1 class="hero-heading">
+                        Track Your <span class="highlight-red">Fitness</span> Journey
+                    </h1>
+
+                    <p class="hero-subheading">
+                        Attendance • Workouts • Progress
+                    </p>
+
+
+
+                    <div class="hero-buttons">
+                        <button class="btn-hero btn-primary" id="getStartedBtn">
+                            <span>Get Started</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                        <button class="btn-hero btn-secondary" id="viewDashboardBtn">
+                            <span>View Dashboard</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Floating Dashboard Cards -->
+                <div class="hero-right">
+                    <div class="floating-cards">
+                        <!-- Attendance Card -->
+                        <div class="dashboard-card card-1">
+                            <div class="card-header">
+                                <span class="card-icon">📅</span>
+                                <span class="card-title">Attendance</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-stat">
+                                    <span class="stat-number">24</span>
+                                    <span class="stat-label">Days This Month</span>
+                                </div>
+                                <div class="card-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 80%"></div>
+                                    </div>
+                                    <span class="progress-text">80% Consistency</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Workout Stats Card -->
+                        <div class="dashboard-card card-2">
+                            <div class="card-header">
+                                <span class="card-icon">💪</span>
+                                <span class="card-title">Workouts</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-stat">
+                                    <span class="stat-number">156</span>
+                                    <span class="stat-label">Total Exercises</span>
+                                </div>
+                                <div class="mini-stats">
+                                    <div class="mini-stat">
+                                        <span class="mini-number">12</span>
+                                        <span class="mini-label">This Week</span>
+                                    </div>
+                                    <div class="mini-stat">
+                                        <span class="mini-number">45</span>
+                                        <span class="mini-label">This Month</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Calories Card -->
+                        <div class="dashboard-card card-3">
+                            <div class="card-header">
+                                <span class="card-icon">🔥</span>
+                                <span class="card-title">Calories Burned</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-stat">
+                                    <span class="stat-number">2,450</span>
+                                    <span class="stat-label">Today's Goal</span>
+                                </div>
+                                <div class="calorie-chart">
+                                    <div class="chart-bar" style="height: 60%"></div>
+                                    <div class="chart-bar" style="height: 80%"></div>
+                                    <div class="chart-bar" style="height: 70%"></div>
+                                    <div class="chart-bar" style="height: 90%"></div>
+                                    <div class="chart-bar" style="height: 75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    </div>
+
+    <!-- Auth Container (Login/Register) -->
+    <div id="authContainer" class="auth-container" style="display: none;">
+        <div class="auth-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <span class="logo-icon">🏋️</span>
+                    <h1>FitTracker</h1>
+                </div>
+                <p class="tagline">Your Personal Fitness Companion</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <h2>Welcome Back</h2>
+                <p class="form-subtitle">Sign in to continue your fitness journey</p>
+
+                <form id="loginFormElement">
+                    <div class="input-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" name="username" required
+                            placeholder="Enter your username">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" name="password" required
+                            placeholder="Enter your password">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span>Sign In</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+
+                <p class="form-switch">
+                    Don't have an account?
+                    <a href="#" id="showRegister">Create one</a>
+                </p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form" style="display: none;">
+                <h2>Create Account</h2>
+                <p class="form-subtitle">Start your fitness transformation today</p>
+
+                <form id="registerFormElement">
+                    <div class="input-group">
+                        <label for="registerFullName">Full Name</label>
+                        <input type="text" id="registerFullName" name="fullName" required
+                            placeholder="Enter your full name">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="registerUsername">Username</label>
+                        <input type="text" id="registerUsername" name="username" required
+                            placeholder="Choose a username">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" name="email" required placeholder="Enter your email">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" name="password" required
+                            placeholder="Create a password">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span>Create Account</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+
+                <p class="form-switch">
+                    Already have an account?
+                    <a href="#" id="showLogin">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="appContainer" class="app-container" style="display: none;">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="logo-icon">🏋️</span>
+                <span class="brand-text">FitTracker</span>
+            </div>
+
+            <div class="nav-menu-app">
+                <a href="#" class="nav-item-app active" data-page="dashboard">HOME</a>
+                <a href="#" class="nav-item-app" data-page="attendance">ATTENDANCE</a>
+                <a href="#" class="nav-item-app" data-page="workouts">WORKOUTS</a>
+                <a href="#" class="nav-item-app" data-page="diet">DIET</a>
+            </div>
+
+            <div class="nav-user">
+                <div class="user-info">
+                    <span class="user-greeting" id="userGreeting">Welcome!</span>
+                    <span class="user-name" id="userName">User</span>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <span>Logout</span>
+                    <span class="logout-icon">🚪</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="page active">
+                <div class="welcome-banner">
+                    <div class="welcome-content">
+                        <h1 class="welcome-title" id="welcomeTitle">Hi, Welcome to FitTracker! 👋</h1>
+                        <p class="welcome-message" id="welcomeMessage">Let's start your fitness journey together. Choose
+                            what you'd like to do today.</p>
+                    </div>
+                </div>
+
+                <div class="main-features">
+                    <h2 class="features-heading">What would you like to do?</h2>
+
+                    <div class="feature-cards-grid">
+                        <div class="main-feature-card" data-feature="attendance">
+                            <div class="feature-card-icon">📅</div>
+                            <h3>Attendance Tracking</h3>
+                            <p>Mark your gym visits and maintain your streak. Consistency is the foundation of success!
+                            </p>
+                            <div class="feature-stats">
+                                <div class="mini-stat">
+                                    <span class="mini-stat-value" id="quickAttendanceCount">0</span>
+                                    <span class="mini-stat-label">Days</span>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="mini-stat-value" id="quickAttendancePercent">0%</span>
+                                    <span class="mini-stat-label">Rate</span>
+                                </div>
+                            </div>
+                            <button class="feature-btn">
+                                <span>Track Attendance</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+
+                        <div class="main-feature-card" data-feature="workouts">
+                            <div class="feature-card-icon">💪</div>
+                            <h3>Workout Logger</h3>
+                            <p>Log your exercises, sets, and reps. Track your progress and watch yourself get stronger!
+                            </p>
+                            <div class="feature-stats">
+                                <div class="mini-stat">
+                                    <span class="mini-stat-value" id="quickWorkoutCount">0</span>
+                                    <span class="mini-stat-label">Workouts</span>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="mini-stat-value" id="quickExerciseCount">0</span>
+                                    <span class="mini-stat-label">Exercises</span>
+                                </div>
+                            </div>
+                            <button class="feature-btn">
+                                <span>Log Workout</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+
+                        <div class="main-feature-card" data-feature="diet">
+                            <div class="feature-card-icon">🍽️</div>
+                            <h3>Diet Plan</h3>
+                            <p>Get personalized nutrition recommendations based on your goals. Fuel your body right!</p>
+                            <div class="feature-stats">
+                                <div class="mini-stat">
+                                    <span class="mini-stat-value" id="quickCalories">--</span>
+                                    <span class="mini-stat-label">Calories</span>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="mini-stat-value" id="quickProtein">--</span>
+                                    <span class="mini-stat-label">Protein</span>
+                                </div>
+                            </div>
+                            <button class="feature-btn">
+                                <span>View Diet Plan</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Page -->
+            <div id="attendancePage" class="page">
+                <div class="page-header">
+                    <button class="btn-back" id="backFromAttendance">
+                        <span>←</span>
+                        <span>Back to Home</span>
+                    </button>
+                    <h1>Attendance Tracking</h1>
+                    <p>Track your gym visits and stay consistent</p>
+                </div>
+
+                <div class="action-section">
+                    <button class="btn btn-primary btn-large" id="markAttendanceBtn">
+                        <span class="btn-icon">✅</span>
+                        <span>Mark Today's Attendance</span>
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <h3 id="attTotalDays">0</h3>
+                            <p>Total Days</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <h3 id="attLast30Days">0</h3>
+                            <p>Last 30 Days</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">❌</div>
+                        <div class="stat-content">
+                            <h3 id="attMissedDays">0</h3>
+                            <p>Missed Days</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-content">
+                            <h3 id="attPercentage">0%</h3>
+                            <p>Attendance %</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Attendance History</h2>
+                        <span class="badge">Recent</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="attendanceHistoryList" class="history-list">
+                            <p class="empty-state">No attendance records yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workouts Page -->
+            <div id="workoutsPage" class="page">
+                <div class="page-header">
+                    <button class="btn-back" id="backFromWorkouts">
+                        <span>←</span>
+                        <span>Back to Home</span>
+                    </button>
+                    <h1>Workout Tracker</h1>
+                    <p>Log your exercises and track your progress</p>
+                </div>
+
+                <div class="content-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Log New Workout</h2>
+                        </div>
+                        <div class="card-body">
+                            <form id="workoutForm">
+                                <div class="input-group">
+                                    <label for="workoutName">Exercise</label>
+                                    <select id="workoutName" name="workoutName" required>
+                                        <option value="">Select exercise</option>
+                                        <option value="Push-ups">Push-ups</option>
+                                        <option value="Pull-ups">Pull-ups</option>
+                                        <option value="Squats">Squats</option>
+                                        <option value="Deadlift">Deadlift</option>
+                                        <option value="Bench Press">Bench Press</option>
+                                        <option value="Shoulder Press">Shoulder Press</option>
+                                        <option value="Bicep Curls">Bicep Curls</option>
+                                        <option value="Tricep Dips">Tricep Dips</option>
+                                        <option value="Lunges">Lunges</option>
+                                        <option value="Plank">Plank</option>
+                                        <option value="Leg Press">Leg Press</option>
+                                        <option value="Lat Pulldown">Lat Pulldown</option>
+                                        <option value="Rows">Rows</option>
+                                        <option value="Crunches">Crunches</option>
+                                        <option value="Running">Running</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label for="workoutSets">Sets</label>
+                                        <input type="number" id="workoutSets" name="sets" min="1" max="10" value="3"
+                                            required>
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label for="workoutReps">Reps</label>
+                                        <input type="number" id="workoutReps" name="reps" min="1" max="50" value="10"
+                                            required>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">
+                                    <span class="btn-icon">📝</span>
+                                    <span>Log Workout</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Workout Stats</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="stats-list">
+                                <div class="stat-item">
+                                    <span class="stat-label">Total Workouts</span>
+                                    <span class="stat-value" id="workoutTotalWorkouts">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Unique Exercises</span>
+                                    <span class="stat-value" id="workoutUniqueExercises">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Favorite Exercise</span>
+                                    <span class="stat-value" id="workoutMostCommon">None</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Workout History</h2>
+                        <span class="badge">Recent</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="workoutHistoryList" class="history-list">
+                            <p class="empty-state">No workouts logged yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diet Plan Page -->
+            <div id="dietPage" class="page">
+                <div class="page-header">
+                    <button class="btn-back" id="backFromDiet">
+                        <span>←</span>
+                        <span>Back to Home</span>
+                    </button>
+                    <h1>Diet Plan Calculator</h1>
+                    <p>Get your personalized nutrition plan</p>
+                </div>
+
+                <div class="content-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Your Details</h2>
+                        </div>
+                        <div class="card-body">
+                            <form id="dietForm">
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label for="dietAge">Age (years)</label>
+                                        <input type="number" id="dietAge" name="age" min="15" max="100" value="25"
+                                            required>
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label for="dietWeight">Weight (kg)</label>
+                                        <input type="number" id="dietWeight" name="weight" min="30" max="200" value="70"
+                                            step="0.1" required>
+                                    </div>
+                                </div>
+
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label for="dietHeight">Height (cm)</label>
+                                        <input type="number" id="dietHeight" name="height" min="100" max="250"
+                                            value="170" required>
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label for="dietGender">Gender</label>
+                                        <select id="dietGender" name="gender" required>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="dietActivity">Activity Level</label>
+                                    <select id="dietActivity" name="activityLevel" required>
+                                        <option value="sedentary">Sedentary (little exercise)</option>
+                                        <option value="light">Light (1-3 days/week)</option>
+                                        <option value="moderate" selected>Moderate (3-5 days/week)</option>
+                                        <option value="active">Active (6-7 days/week)</option>
+                                        <option value="very_active">Very Active (hard exercise daily)</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="dietGoal">Fitness Goal</label>
+                                    <select id="dietGoal" name="goal" required>
+                                        <option value="weight_loss">Weight Loss</option>
+                                        <option value="maintain">Maintain Weight</option>
+                                        <option value="muscle_gain">Muscle Gain</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">
+                                    <span class="btn-icon">🍽️</span>
+                                    <span>Calculate Diet Plan</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card" id="dietResultsCard" style="display: none;">
+                        <div class="card-header">
+                            <h2>Your Personalized Plan</h2>
+                            <span class="badge success">Ready</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="diet-results">
+                                <div class="result-section">
+                                    <h3>Calorie Targets</h3>
+                                    <div class="stats-list">
+                                        <div class="stat-item">
+                                            <span class="stat-label">BMR (Basal Metabolic Rate)</span>
+                                            <span class="stat-value" id="dietBMR">0</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Daily Calories</span>
+                                            <span class="stat-value highlight" id="dietCalories">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="result-section">
+                                    <h3>Macronutrient Breakdown</h3>
+                                    <div class="macro-grid">
+                                        <div class="macro-card">
+                                            <div class="macro-icon">🥩</div>
+                                            <div class="macro-value" id="dietProtein">0g</div>
+                                            <div class="macro-label">Protein</div>
+                                        </div>
+                                        <div class="macro-card">
+                                            <div class="macro-icon">🍚</div>
+                                            <div class="macro-value" id="dietCarbs">0g</div>
+                                            <div class="macro-label">Carbs</div>
+                                        </div>
+                                        <div class="macro-card">
+                                            <div class="macro-icon">🥑</div>
+                                            <div class="macro-value" id="dietFat">0g</div>
+                                            <div class="macro-label">Fats</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
